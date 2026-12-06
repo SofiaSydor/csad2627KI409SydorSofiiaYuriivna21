@@ -1,0 +1,16 @@
+digraph spi_master_tx {
+  bgcolor=white; pad=0.35; nodesep=1.6; ranksep=1.0; newrank=true;
+  node [shape=plain, fontname="DejaVu Sans"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#0b3c5d", fontcolor="#0b3c5d", penwidth=1.4, arrowhead=vee];
+  label="spi_master_tx — режим 3 (CPOL = 1, CPHA = 1)"; labelloc=t; fontname="DejaVu Sans Bold"; fontsize=14;
+  IDLE [label=<<table border="1.5" cellborder="0" cellspacing="0" cellpadding="5" color="#2e7d32" bgcolor="white"><tr><td bgcolor="#2e7d32"><font color="white"><b>S_IDLE</b>  [спокій]</font></td></tr><tr><td align="left"><font point-size="10">SS_n = 1, SCK = 1</font></td></tr><tr><td align="left"><font point-size="10">entry: done &lt;= 0</font></td></tr></table>>];
+  SETUP [label=<<table border="1.5" cellborder="0" cellspacing="0" cellpadding="5" color="#2e7d32" bgcolor="white"><tr><td bgcolor="#2e7d32"><font color="white"><b>S_SETUP</b>  [1/2 T]</font></td></tr><tr><td align="left"><font point-size="10">SS_n = 0</font></td></tr><tr><td align="left"><font point-size="10">shreg &lt;= tx_data</font></td></tr></table>>];
+  TRANSFER [label=<<table border="1.5" cellborder="0" cellspacing="0" cellpadding="5" color="#2e7d32" bgcolor="white"><tr><td bgcolor="#2e7d32"><font color="white"><b>S_TRANSFER</b>  [16 × half_tick]</font></td></tr><tr><td align="left"><font point-size="10">спад SCK: MOSI &lt;= shreg(7), зсув</font></td></tr><tr><td align="left"><font point-size="10">фронт SCK: sample &lt;= 1</font></td></tr></table>>];
+  HOLD [label=<<table border="1.5" cellborder="0" cellspacing="0" cellpadding="5" color="#2e7d32" bgcolor="white"><tr><td bgcolor="#2e7d32"><font color="white"><b>S_HOLD</b>  [1/2 T]</font></td></tr><tr><td align="left"><font point-size="10">SCK = 1</font></td></tr></table>>];
+  { rank=same; IDLE; SETUP; }
+  { rank=same; HOLD; TRANSFER; }
+  IDLE -> SETUP [label="start = 1"];
+  SETUP -> TRANSFER [label="half_tick"];
+  HOLD -> TRANSFER [dir=back, label="edge_cnt = 15"];
+  HOLD -> IDLE [label="half_tick /\nSS_n <= 1, done"];
+}

@@ -1,0 +1,12 @@
+digraph spi_master_rx {
+  bgcolor=white; pad=0.35; nodesep=1.4; ranksep=0.8; rankdir=LR;
+  node [shape=plain, fontname="DejaVu Sans"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#0b3c5d", fontcolor="#0b3c5d", penwidth=1.4, arrowhead=vee];
+  label="spi_master_rx — вибірка MISO по фронту SCK"; labelloc=t; fontname="DejaVu Sans Bold"; fontsize=14;
+  IDLE [label=<<table border="1.5" cellborder="0" cellspacing="0" cellpadding="5" color="#6a1b9a" bgcolor="white"><tr><td bgcolor="#6a1b9a"><font color="white"><b>S_IDLE</b>  </font></td></tr><tr><td align="left"><font point-size="10">очікує SS_n = 0</font></td></tr></table>>];
+  SHIFT [label=<<table border="1.5" cellborder="0" cellspacing="0" cellpadding="5" color="#6a1b9a" bgcolor="white"><tr><td bgcolor="#6a1b9a"><font color="white"><b>S_SHIFT</b>  [8 біт]</font></td></tr><tr><td align="left"><font point-size="10">по sample:</font></td></tr><tr><td align="left"><font point-size="10">shreg &lt;= shreg(6..0) &amp; miso_sync</font></td></tr></table>>];
+  DONE [label=<<table border="1.5" cellborder="0" cellspacing="0" cellpadding="5" color="#6a1b9a" bgcolor="white"><tr><td bgcolor="#6a1b9a"><font color="white"><b>S_DONE</b>  </font></td></tr><tr><td align="left"><font point-size="10">очікує SS_n = 1</font></td></tr></table>>];
+  IDLE -> SHIFT [label="SS_n = 0 /\nbit_cnt <= 0"];
+  SHIFT -> DONE [label="bit_cnt = 7"];
+  DONE -> IDLE [label="SS_n = 1 /\nrx_data <= shreg, rx_valid", constraint=false];
+}
