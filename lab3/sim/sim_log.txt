@@ -1,0 +1,15 @@
+../tb/tb_spi.vhd:156:9:@2203125ps:(report note): === TEST 1: Tx - master sends on MOSI ===
+../tb/tb_spi.vhd:160:17:@14359375ps:(report note): TEST1 OK  : MOSI 0x6E -> slave got 0x6E, SCK pulses = 8
+../tb/tb_spi.vhd:160:17:@30609375ps:(report note): TEST1 OK  : MOSI 0x91 -> slave got 0x91, SCK pulses = 8
+../tb/tb_spi.vhd:160:17:@46859375ps:(report note): TEST1 OK  : MOSI 0x00 -> slave got 0x00, SCK pulses = 8
+../tb/tb_spi.vhd:160:17:@63109375ps:(report note): TEST1 OK  : MOSI 0xFF -> slave got 0xFF, SCK pulses = 8
+../tb/tb_spi.vhd:172:9:@67109375ps:(report note): === TEST 2: Rx - master receives on MISO ===
+../tb/tb_spi.vhd:176:17:@79359375ps:(report note): TEST2 OK  : MISO 0x2C -> rx_data = 0x2C
+../tb/tb_spi.vhd:176:17:@93109375ps:(report note): TEST2 OK  : MISO 0xB7 -> rx_data = 0xB7
+../tb/tb_spi.vhd:176:17:@106859375ps:(report note): TEST2 OK  : MISO 0x50 -> rx_data = 0x50
+../tb/tb_spi.vhd:176:17:@120609375ps:(report note): TEST2 OK  : MISO 0xEA -> rx_data = 0xEA
+../tb/tb_spi.vhd:187:9:@122609375ps:(report note): === TEST 3: full duplex exchange ===
+../tb/tb_spi.vhd:190:13:@134359375ps:(report note): TEST3 OK  : master 0x8F -> slave, slave 0x71 -> master
+../tb/tb_spi.vhd:197:13:@134359375ps:(report note): TEST3 OK  : SCK = 1 while SS_n = 1 (CPOL = 1)
+../tb/tb_spi.vhd:205:13:@139359375ps:(report note): === ALL TESTS PASSED ===
+simulation finished @139459375ps
